@@ -55,6 +55,8 @@
 
 同じ資料群では、同じ意味の要素に同じ名前・形・線種・色を使う。図の記法で形が決まる要素はその記法に従い、色は状態や例外など意味の違いに使う。色を見分けられなくても、名前や線種で意味が伝わるようにする。配色は掲載先の指定にそろえ、指定がなければ白背景を使う。
 
+暗い配色では、背景を暗い灰色、文字を明るい色にする。貸出の状態遷移図では、通常の状態の枠を黄、完了の枠を淡い緑にしている。拒否を描く場合は、赤い線や枠に拒んだ条件の名前を添える。 [状態遷移図の見本](../assets/examples/business-knowledge.example.md) [ER図の見本](../assets/examples/command-data-model.example.md)
+
 図は draw.io の XML で描き、draw.io Desktop の CLI で、定義を埋め込んだ SVG（`.drawio.svg`）に書き出す。たとえば `draw.io -x -f svg -e --embed-svg-fonts false -b 20 -o <名前>.drawio.svg <名前>.drawio` である。読み手は同じファイルを draw.io で開いて直せる。
 
 図の置き場は案件の規約に従い、指定がなければ資料の隣の `.assets/` に置く。Markdown の画像リンクでは、代替テキストに図が示す結論を書く。
