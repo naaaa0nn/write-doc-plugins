@@ -14,6 +14,13 @@
 
 資料の冒頭は、読み手が知っている言葉で書いた本文の段落から始める。誰が何のために読み、どこから始まり、何が見えたら終わりなのかを文章で書き、型や確認した日の一覧を冒頭に置かない。型の読み方はテンプレートの注釈に一度だけ書き、資料の本文には書かない。
 
+## 見本
+
+架空の図書館を題材に、業務知識とコマンドデータモデルの体裁を揃えた。業務知識の状態遷移図では、貸出がどの条件で延滞になり、誰が返せるかを追える。コマンドデータモデルのER図とBDDでは、その同じ貸出について何を残すかを確かめられる。
+
+- [図書館の貸出の業務知識](plugins/write-doc/skills/write-doc/assets/examples/business-knowledge.example.md)
+- [図書館の貸出のコマンドデータモデル](plugins/write-doc/skills/write-doc/assets/examples/command-data-model.example.md)
+
 ## 構成
 
 ```text
