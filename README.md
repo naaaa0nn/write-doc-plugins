@@ -16,7 +16,7 @@
 
 ## 見本
 
-架空の図書館を題材に、業務知識とコマンドデータモデルの体裁を揃えた。業務知識の状態遷移図では、貸出がどの条件で延滞になり、誰が返せるかを追える。コマンドデータモデルのER図とBDDでは、その同じ貸出について何を残すかを確かめられる。
+架空の図書館を題材に、業務知識とコマンドデータモデルの体裁を揃えた。業務知識のステートマシン図では、貸出がどの条件で延滞になり、誰が返せるかを追える。コマンドデータモデルのER図とBDDでは、その同じ貸出について何を残すかを確かめられる。
 
 - [図書館の貸出の業務知識](plugins/write-doc/skills/write-doc/assets/examples/business-knowledge.example.md)
 - [図書館の貸出のコマンドデータモデル](plugins/write-doc/skills/write-doc/assets/examples/command-data-model.example.md)
