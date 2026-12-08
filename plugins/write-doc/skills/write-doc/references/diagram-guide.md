@@ -135,19 +135,30 @@
 
 サンプル：[05-aws-architecture.drawio.svg](../assets/diagram-samples/05-aws-architecture.drawio.svg)
 
-- `mxgraph.aws4.*` の公式アイコンに、日本語の役割名とサービス名を添える。白い汎用の箱でサービスを表さない。
-- Region、VPC、Multi-AZ、Public / Private Subnet、外部の境界を、入れ子の枠で描く。
-- 通信の向きと、プロトコル、ポート、認証方式を線に書く。
+AWS の公式のアーキテクチャ図と同じ部品と配置で描く。見慣れた形から外れると、読み手は境界やサービスを読み取る前に、図の描き方そのものを解読することになるからである。
+
+- 境界は、draw.io の AWS / Groups にある公式のグループ図形（`shape=mxgraph.aws4.group`）で、外から AWS Cloud（`grIcon=mxgraph.aws4.group_aws_cloud_alt`）、Region（`group_region`、`#00A4A6` の破線）、VPC（`group_vpc2`、`#8C4FFF`）の順に入れ子にする。左上にグループのアイコンと名前（リージョン名、CIDR）を置く。
+- Availability Zone は、`#147EBA` の破線の枠を**縦の列**として横に並べ、各列の中に Public subnet（`#7AA116`）と Private subnet（`#00A4A6`）を上から積む。subnet のアイコンは draw.io の定義どおり `group_security_group` を使い、塗りは暗い面の上で見分けられる、その色の暗い色調にする。
+- 複数の AZ にまたがる資源は、またがって置く。ALB は二つの AZ の Public subnet の境目に置き、ECS タスクと Aurora の Writer / Reader は AZ ごとに一つずつ置く。Lambda、SQS、Secrets Manager、WAF のような VPC の外の資源は、Region の中、VPC の外に置く。利用者（`mxgraph.aws4.users`）と外部の SaaS は AWS Cloud の外に置く。
+- サービスは `mxgraph.aws4.resourceIcon` のサービスアイコンか、`aurora_instance`、`ecs_task`、`application_load_balancer` のようなリソースアイコンで描き、**AWS のカテゴリ色のまま**にする（Compute `#ED7100`、Database `#C925D1`、Application Integration `#E7157B`、Networking `#8C4FFF`、Security `#DD344C`、Storage `#7AA116`）。白い汎用の箱でサービスを表さない。利用者のような汎用のアイコンは、暗い面で見えるように明るい色にする。
+- 各アイコンには、日本語の役割名（太字）とサービス名（補足の色）を添える。
+- 主な流れの線に番号つきの丸い印（1、2、3…）を添え、図の下の凡例で、番号ごとに向き、プロトコル、ポート、認証方式を書く。線にラベルを詰め込むより、AWS の図の読み方に近く、重なりも起きにくい。
 - 同期の主経路、非同期の経路、異常系や DLQ の経路を線種と色で描き分け、凡例を置く。
 
-### GCP クラウド構成図（GCP Icons）
+### GCP クラウド構成図（Google Cloud のアイコンと区画）
 
 サンプル：[06-gcp-architecture.drawio.svg](../assets/diagram-samples/06-gcp-architecture.drawio.svg)
 
-- `mxgraph.gcp2.*` の公式アイコンに、日本語の役割名とサービス名を添える。
-- Project、Region、VPC の境界と、Direct VPC Egress や Private Service Connect のような接続の境界を枠で描く。
-- プロトコルと、IAM の境界（どのサービスアカウントが何を呼べるか）を書く。
+Google Cloud の公式のアーキテクチャ図と同じく、角丸の区画の入れ子と、製品カードで描く。理由は AWS 構成図と同じである。
+
+- 境界は、枠線を持たない角丸の区画（`rounded=1;absoluteArcSize=1`、`strokeColor=none`）を、外から Google Cloud、Project、Global / Region、VPC network の順に入れ子にし、名前を左上に置く。Google Cloud の区画には、左上にロゴ（`mxgraph.gcp2.google_cloud_platform`）を添える。区画の塗りは、暗い面の上で互いに見分けられる、控えめな色調の違いにする。
+- 利用者（`mxgraph.gcp2.users`）や外部の SaaS は、Google Cloud の区画の外に置く。
+- サービスは製品カードで描く。角丸の箱の左に公式アイコン、右に日本語の役割名（太字）と製品名を置く。アイコンは draw.io の GCP / Icons の各パレット（Compute、Networking、Databases、Data Analytics など）にある画像を使い、**Google の色のまま**にする。
+- Direct VPC egress や Private Service Connect のような接続の境界と、プロトコルを線か区画の中に書く。
+- IAM の境界（どのサービスアカウントが何を呼べるか）を書く。
 - 同期と非同期の経路を描き分け、凡例を置く。
+
+図形名は、draw.io の左のパレットから置いた図形の style で確かめてから使う。存在しない名前は、エラーにならずに空の箱として描かれる。
 
 ### C4 コンテナ・コンポーネント構成図（C4 Model）
 
@@ -219,6 +230,8 @@
 | 完了（緑） | `#85cfa6` |
 
 意味を持つ色は、線、枠、印に使う。文字は、赤の状態名も含めて、面の上で読める明るい色にする。色を見分けにくい読み手にも伝わるように、色には必ず名前のラベルか線種の違いを重ねる。同じ資料群では、同じ意味の要素に同じ形、線種、色、用語を使う。
+
+クラウドの公式アイコンと境界の枠は、この表の色に塗り替えず、提供元の色のまま使う。読み手はその色でサービスの種類と境界を見分けるからである。表の色は、線の意味（同期、非同期、失敗）と文字に使う。
 
 ### 編集できる SVG に書き出す
 
