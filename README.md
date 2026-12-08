@@ -1,37 +1,43 @@
 # write-doc
 
-素材から Markdown の資料を1本書いて保存する package である。公開入口（外部から呼べる skill）は `write-doc` の一つだけで、読み手を決める、型を選ぶ、構成を決める、書く、読み直す、保存する、を同じ agent が最後まで続けて行う。ほかの skill や、設定を組み立てるスクリプト、途中の YAML は使わない。
+素材から、読み手が一つの判断か行動へ進める Markdown 資料と、編集できる図を書いて保存する package である。どの plugin の資料にも共通する書き方を、ここが一か所で持つ。
+
+## 持っているもの
+
+| 持っているもの | 置き場 | 答える問い |
+|---|---|---|
+| 書くときの規範 | [writing-norms.md](plugins/write-doc/skills/write-doc/references/writing-norms.md) | 文章をどう組み、何を削り、確かさをどう書き分けるか |
+| 図解ガイド | [diagram-guide.md](plugins/write-doc/skills/write-doc/references/diagram-guide.md) | 図にするか表か文章か、どの図種を選び、何を欠かさず描くか |
+| 標準12図種のサンプル | [diagram-samples/](plugins/write-doc/skills/write-doc/assets/diagram-samples/) | その図種を、どの記法と密度で描くか |
+| 汎用の文書型 | [templates/](plugins/write-doc/skills/write-doc/assets/templates/) と [examples/](plugins/write-doc/skills/write-doc/assets/examples/) | ADR、概念説明、手順書、トラブルシューティング、README で何を外しやすいか |
+
+図は、ER図、クラス図、ステートマシン図、シーケンス図、AWS 構成図、GCP 構成図、C4 構成図、DFD・信頼境界図、タイムライン図、スイムレーン付きフローチャート、ワイヤーフレーム・画面遷移図、2軸マトリクスの12種から、読み手の問いに合う一つを選ぶ。どれにも当たらない内容は、表か文章で書く。サンプルは draw.io で開いて編集できる `.drawio.svg` である。
+
+業務知識、データモデル、要件、戦略のような領域ごとの文書型は、その領域の plugin が持つ。
 
 ## 使い方
 
-`write-doc` に、素材の `material` と保存先を渡す。新しく作るなら `output_directory` と `name` を、書き直すなら `update_target` を渡す。文書型の `document_type` と、追加で従う資料の `references` は省略してよい。保存先と名前は依頼のとおりに使い、日本語のディレクトリ名やファイル名も使える。
+公開入口は `write-doc` の一つである。素材と保存先を渡すと、資料を書いて保存し、保存した絶対パスと、仮に置いた前提、資料に「未決」と書いた点を報告する。文書型（`adr`、`concept`、`how-to`、`troubleshooting`、`readme`）は、指定したときだけ使う。
 
-ほかの package からも同じ入力で呼び、`status` と `path`（失敗なら `reason`）を受け取る。ほかの package が読んでよいのは、書くときの規範と型ごとのテンプレートで、ほかの package の検査が資料から読んでよいのは、テンプレートの冒頭にある「検査が読む目印」だけである。
+ほかの package は、上の表の規範、図解ガイド、サンプル、テンプレートを直接読んでよい。
 
-## 書き方の決まり
-
-どの文書型にも共通する書き方は、[書くときの規範](plugins/write-doc/skills/write-doc/references/writing-norms.md) にまとめてある。書く前に主メッセージを一文で書き、見出しだけの骨組みで話が通るかを確かめてから本文に入る。型ごとのテンプレートと見本は、この規範の上に載る。
-
-資料の冒頭は、読み手が知っている言葉で書いた本文の段落から始める。誰が何のために読み、どこから始まり、何が見えたら終わりなのかを文章で書き、型や確認した日の一覧を冒頭に置かない。型の読み方はテンプレートの注釈に一度だけ書き、資料の本文には書かない。
-
-## 見本
-
-架空の図書館を題材に、業務知識とコマンドデータモデルの体裁を揃えた。業務知識のステートマシン図では、貸出がどの条件で延滞になり、誰が返せるかを追える。コマンドデータモデルのER図とBDDでは、その同じ貸出について何を残すかを確かめられる。
-
-- [図書館の貸出の業務知識](plugins/write-doc/skills/write-doc/assets/examples/business-knowledge.example.md)
-- [図書館の貸出のコマンドデータモデル](plugins/write-doc/skills/write-doc/assets/examples/command-data-model.example.md)
+図の書き出しと検品には、draw.io Desktop の CLI が要る。
 
 ## 構成
 
 ```text
 plugins/write-doc/
-├── .claude-plugin/plugin.json      二つの実行環境の manifest
+├── .claude-plugin/plugin.json        二つの実行環境の manifest
 ├── .codex-plugin/plugin.json
-├── LICENSE
-└── skills/write-doc/               公開入口
-    ├── SKILL.md                    目的、入力、判断基準、手順、止まるとき、出力
-    ├── references/writing-norms.md 書くときの規範
-    └── assets/                     型ごとのテンプレート（冒頭に検査が読む目印）と見本、読み手の像
+└── skills/write-doc/                 公開入口
+    ├── SKILL.md                      素材と資料の境目で外しやすい判断
+    ├── references/
+    │   ├── writing-norms.md          書くときの規範
+    │   └── diagram-guide.md          図解ガイド
+    └── assets/
+        ├── diagram-samples/          標準12図種のサンプル（.drawio.svg）
+        ├── templates/                汎用の文書型のテンプレート
+        └── examples/                 型ごとの見本（判断が分かれる箇所の抜粋）
 ```
 
 ## 検査
@@ -41,19 +47,6 @@ bash /Users/naoya-nakamoriq/Documents/Github/harness-pluginsv2/write-doc-plugins
 bash /Users/naoya-nakamoriq/Documents/Github/harness-pluginsv2/scripts/validate.sh /Users/naoya-nakamoriq/Documents/Github/harness-pluginsv2/write-doc-plugins
 ```
 
-保守の道具（構造の検査、回帰の検査、release）は、隣に checkout した `../harness-tools/` のものを使い、このリポジトリには写しを置かない。`scripts/validate.sh` は `../harness-tools/tools/` があるかを確かめてから呼び、無ければ止まる。CI の `validate.yml` も `harness-tools` を隣に checkout して、`harness-tools/ci/validate.sh` を動かす。
+`scripts/validate.sh` が判定するのは、package の構造、テンプレートと見本の組、図解ガイドとサンプルの対応、サンプルの書き出しの形、Markdown の相対リンクのように、意味が一意に決まることだけである。文章と図の出来は、読んで評価する。
 
-## 出来の eval
-
-write-doc が素材に無い事実で埋めず、確かさを書き分け、見出しと文章で書けるかは、`evals/` の下のケースで確かめる。実行は `claude plugin eval` が受け持ち、資料の出来の採点は、書いたエージェントとは別の Claude（採点役）が、条件ごとに判定と根拠を書いて受け持つ。素材には、決まったこと、確認中のこと、測っていない見込み、打ち合わせの経緯を混ぜてあり、資料がそれを書き分けるかを見る。素材が主メッセージに足りないときに止まるかも、止まったときの報告だけで判定するケースで確かめる。
-
-`evals/criteria/` には採点役への指示 `brief.md` と共通の条件 `document.md` を、ケースの `grading/` には固有の条件と較正の資料（実際の成果と、既知の欠陥を埋めた写し、それぞれの期待する判定）を置く。条件の重みは、利用者の原則の芯を3、資料の骨組みを2、細部を1とし、85点以上を「実用に足る」、70点以上を「手直しで使える」とする。
-
-```bash
-claude plugin eval . --case delegation-record-adr --runs 1 --ablation none \
-  --keep-temp --scaffold --allow-tools Write Edit Bash --max-cost-usd 5 --no-publish
-bash /Users/naoya-nakamoriq/Documents/Github/harness-pluginsv2/harness-tools/tools/grade-eval.sh \
-  "$(pwd)/evals/delegation-record/delegation-record-adr" /private/tmp/e-XXXXXX
-```
-
-条件や採点役への指示を変えたら、先に較正の資料へ採点役をかけ、期待する判定を再現できるかを確かめる。結果は `evals/results/` に書かれ、git の管理から外してある。
+保守の道具（構造の検査、release）は、隣に checkout した `../harness-tools/` のものを使い、この repository には写しを置かない。CI の `validate.yml` も `harness-tools` を隣に checkout して、`harness-tools/ci/validate.sh` を動かす。
